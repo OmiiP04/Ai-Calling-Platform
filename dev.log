@@ -1,0 +1,151 @@
+2026-09-28 15:19:44,605 INFO     [-] app.main: Starting Vocai 0.1.0 (env=development)
+2026-09-28 15:19:44,605 INFO     [-] app.services.email_service: Email backend: console
+2026-09-28 15:19:44,800 WARNING  [-] app.ai.llm_router: LLM routes skipped (provider not configured): groq:openai/gpt-oss-120b, groq:openai/gpt-oss-20b, gemini:gemini-3.6-flash, openai:gpt-4o-mini
+2026-09-28 15:19:44,800 INFO     [-] app.ai.registry: AI registry ready. LLM chain: (none configured)
+2026-09-28 15:19:48,885 ERROR    [-] app.database: Database readiness check failed
+Traceback (most recent call last):
+  File "D:\ConvoAi\vocai-saas\app\database.py", line 117, in check_database
+    async with engine.connect() as connection:
+               ~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\base.py", line 121, in __aenter__
+    return await self.start(is_ctxmanager=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py", line 273, in start
+    await greenlet_spawn(self.sync_engine.connect)
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 201, in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3278, in connect
+    return self._connection_cls(self)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 146, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 3302, in raw_connection
+    return self.pool.connect()
+           ~~~~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 449, in connect
+    return _ConnectionFairy._checkout(self)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 1263, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 712, in checkout
+    rec = pool._do_get()
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 179, in _do_get
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\impl.py", line 177, in _do_get
+    return self._create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 390, in _create_connection
+    return _ConnectionRecord(self)
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 674, in __init__
+    self.__connect()
+    ~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 900, in __connect
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 146, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\pool\base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\engine\create.py", line 643, in connect
+    return dialect.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 621, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py", line 949, in connect
+    await_only(creator_fn(*arg, **kw)),
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 132, in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py", line 196, in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\asyncpg\connection.py", line 2421, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<20 lines>...
+    )
+    ^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1075, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+    ...<2 lines>...
+    )
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 1049, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 886, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 931, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\asyncpg\connect_utils.py", line 802, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        host, port)
+        ^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1180, in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+        ', '.join(str(exc) for exc in exceptions)))
+OSError: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 5432, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 5432)
+2026-09-28 15:19:48,960 ERROR    [-] app.redis_client: Redis readiness check failed
+Traceback (most recent call last):
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\connection.py", line 275, in connect
+    await self.retry.call_with_retry(
+        lambda: self._connect(), lambda error: self.disconnect()
+    )
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\retry.py", line 59, in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\connection.py", line 691, in _connect
+    reader, writer = await asyncio.open_connection(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **self._connection_arguments()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 1180, in create_connection
+    raise OSError('Multiple exceptions: {}'.format(
+        ', '.join(str(exc) for exc in exceptions)))
+OSError: Multiple exceptions: [Errno 10061] Connect call failed ('::1', 6379, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 6379)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ConvoAi\vocai-saas\app\redis_client.py", line 66, in check_redis
+    return bool(await redis.ping())
+                ^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\client.py", line 611, in execute_command
+    conn = self.connection or await pool.get_connection(command_name, **options)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\connection.py", line 1058, in get_connection
+    await self.ensure_connection(connection)
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\connection.py", line 1091, in ensure_connection
+    await connection.connect()
+  File "D:\ConvoAi\vocai-saas\.venv\Lib\site-packages\redis\asyncio\connection.py", line 283, in connect
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error Multiple exceptions: [Errno 10061] Connect call failed ('::1', 6379, 0, 0), [Errno 10061] Connect call failed ('127.0.0.1', 6379) connecting to localhost:6379.
+2026-09-28 15:19:48,983 ERROR    [-] app.main: Dependencies not ready: postgres=False redis=False (see /health/ready)
+2026-09-28 15:19:48,983 INFO     [-] uvicorn.error: Application startup complete.
+2026-09-28 15:20:40,164 INFO     [01m3kprxh36xgybdxdmhhcrxxg] uvicorn.access: 127.0.0.1:62473 - "GET /docs HTTP/1.1" 200
+2026-09-28 15:20:40,733 INFO     [01m3kprxw91zdkhwzah7hy2mg0] uvicorn.access: 127.0.0.1:62473 - "GET /openapi.json HTTP/1.1" 200
+2026-09-28 15:24:24,333 INFO     [-] uvicorn.error: Shutting down
+2026-09-28 15:24:24,444 INFO     [-] uvicorn.error: Waiting for application shutdown.
+2026-09-28 15:24:24,445 INFO     [-] app.main: Shutting down
+2026-09-28 15:24:24,536 INFO     [-] uvicorn.error: Application shutdown complete.
+2026-09-28 15:24:24,537 INFO     [-] uvicorn.error: Finished server process [400]
